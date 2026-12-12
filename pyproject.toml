@@ -1,0 +1,16 @@
+[build-system]
+requires = []
+build-backend = "setuptools.build_meta"
+
+[project]
+name = "menthol-cryo"
+version = "0.1.0"
+description = "Deterministic microbatch gradient accumulation and order-invariant numerical alignment for L-menthol cryogenic crystallization tanks."
+readme = "README.md"
+requires-python = ">=3.11"
+dependencies = []
+
+[tool.pytest.ini_options]
+pythonpath = ["src"]
+testpaths = ["tests"]
+addopts = "-q"

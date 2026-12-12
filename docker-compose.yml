@@ -1,0 +1,15 @@
+services:
+  app:
+    build:
+      context: .
+      dockerfile: Dockerfile
+    ports:
+      - "18605:18605"
+    environment:
+      PYTHONPATH: /app/src
+      MENTHOL_CRYO_DB: /tmp/menthol_cryo.db
+    healthcheck:
+      test: ["CMD", "python3", "-c", "import urllib.request; urllib.request.urlopen('http://127.0.0.1:18605/healthz', timeout=2).read()"]
+      interval: 10s
+      timeout: 3s
+      retries: 3
